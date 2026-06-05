@@ -1,0 +1,61 @@
+character_id,name,crew_id,role,bounty,devil_fruit,devil_fruit_type,haki,origin_island,age,height_cm,is_alive
+1,Monkey D. Luffy,1,captain,1500000000,Hito Hito no Mi Model Nika,Paramecia,observation+armement+conquérant,Dawn Island,19,174,true
+2,Roronoa Zoro,1,combattant,320000000,,,,Shimotsuki Village,21,181,true
+3,Nami,1,navigateur,66000000,,,,Cocoyasi Village,20,170,true
+4,Usopp,1,tireur,200000000,,,,Syrup Village,19,174,true
+5,Vinsmoke Sanji,1,cuisinier,330000000,,,,Germa Kingdom,21,180,true
+6,Tony Tony Chopper,1,médecin,100,Hito Hito no Mi,Zoan,,Drum Island,17,90,true
+7,Nico Robin,1,archéologue,130000000,Hana Hana no Mi,Paramecia,,Ohara,30,188,true
+8,Franky,1,charpentier,94000000,,,,Water 7,36,240,true
+9,Brook,1,musicien,383000000,Yomi Yomi no Mi,Paramecia,,Florian Triangle,90,277,true
+10,Jinbe,1,timonier,438000000,,,,Fishman Island,46,301,true
+11,Edward Newgate,2,captain,5564800000,Gura Gura no Mi,Paramecia,observation+armement+conquérant,Sphinx Island,72,666,false
+12,Marco,2,commandant,1374000000,Tori Tori no Mi Model Phoenix,Zoan,observation+armement,Sphinx Island,45,203,true
+13,Portgas D. Ace,2,commandant,550000000,Mera Mera no Mi,Logia,armement+conquérant,Dawn Island,20,185,false
+14,Vista,2,commandant,0,,,,Unknown,45,198,true
+15,Jozu,2,commandant,0,Kira Kira no Mi,Paramecia,armement,Unknown,42,515,true
+16,Charlotte Linlin,3,captain,4388000000,Soru Soru no Mi,Paramecia,observation+armement+conquérant,Elbaf,68,880,true
+17,Charlotte Katakuri,3,combattant,1057000000,Mochi Mochi no Mi,Paramecia,observation+armement+conquérant,Totto Land,48,509,true
+18,Charlotte Cracker,3,combattant,860000000,Bisu Bisu no Mi,Paramecia,armement,Totto Land,45,307,true
+19,Charlotte Smoothie,3,combattant,932000000,Shibo Shibo no Mi,Paramecia,,Totto Land,35,464,true
+20,Charlotte Perospero,3,combattant,700000000,Pero Pero no Mi,Paramecia,,Totto Land,50,250,true
+21,Kaido,4,captain,4611100000,Uo Uo no Mi Model Seiryu,Zoan,observation+armement+conquérant,Vodka Kingdom,59,710,false
+22,King,4,combattant,1390000000,Ryu Ryu no Mi Model Pteranodon,Zoan,armement,Unknown,47,613,true
+23,Queen,4,combattant,1320000000,Ryu Ryu no Mi Model Brachiosaurus,Zoan,armement,Unknown,56,612,true
+24,Jack,4,combattant,1000000000,Zou Zou no Mi Model Mammoth,Zoan,armement,Unknown,28,330,true
+25,Trafalgar D. Water Law,5,captain,3000000000,Ope Ope no Mi,Paramecia,observation+armement,Flevance,26,191,true
+26,Bepo,5,navigateur,500,Kuma Kuma no Mi Model Polar Bear,Zoan,,Zou,23,183,true
+27,Shachi,5,combattant,0,,,,North Blue,25,175,true
+28,Penguin,5,combattant,0,,,,North Blue,25,177,true
+29,Marshall D. Teach,6,captain,3996000000,Yami Yami no Mi,Logia,armement,Unknown,40,344,true
+30,Shiliew,6,combattant,0,Suke Suke no Mi,Paramecia,,Impel Down,40,258,true
+31,Burgess,6,combattant,100000000,,,,Unknown,38,312,true
+32,Van Augur,6,tireur,0,,,,Unknown,35,196,true
+33,Shanks,7,captain,4048900000,,,,West Blue,39,199,true
+34,Benn Beckman,7,commandant,0,,,,North Blue,50,206,true
+35,Lucky Roux,7,combattant,0,,,,Unknown,42,183,true
+36,Yasopp,7,tireur,0,,,,Syrup Village,45,186,true
+37,Monkey D. Dragon,8,captain,0,,,,Goa Kingdom,55,256,true
+38,Sabo,8,chef d'état-major,602000000,Mera Mera no Mi,Logia,armement+conquérant,Goa Kingdom,22,187,true
+39,Koala,8,combattant,0,,,,Unknown,22,160,true
+40,Bartholomew Kuma,8,combattant,296000000,Nikyu Nikyu no Mi,Paramecia,armement,Unknown,47,689,true
+41,Eustass Kid,9,captain,3000000000,Jiki Jiki no Mi,Paramecia,armement+conquérant,South Blue,23,205,true
+42,Killer,9,combattant,200000000,,,,South Blue,23,195,true
+43,Wire,9,combattant,0,,,,South Blue,24,188,true
+44,Heat,9,combattant,0,,,,South Blue,24,192,true
+45,Donquixote Doflamingo,10,captain,340000000,Ito Ito no Mi,Paramecia,conquérant,Mariejois,41,305,true
+46,Trebol,10,combattant,0,Beta Beta no Mi,Paramecia,,Unknown,50,270,true
+47,Diamante,10,combattant,0,Hira Hira no Mi,Paramecia,,Unknown,45,221,true
+48,Pica,10,combattant,0,Ishi Ishi no Mi,Paramecia,,Unknown,48,230,true
+49,Arlong,11,captain,20000000,,,,Fishman Island,41,263,true
+50,Hatchan,11,combattant,0,,,,Fishman Island,32,191,true
+51,Kuroobi,11,combattant,0,,,,Fishman Island,35,229,true
+52,Chew,11,combattant,0,,,,Fishman Island,33,214,true
+53,Rob Lucci,12,agent,0,Neko Neko no Mi Model Leopard,Zoan,armement+observation,Unknown,30,181,true
+54,Kaku,12,agent,0,Ushi Ushi no Mi Model Giraffe,Zoan,armement,Unknown,23,195,true
+55,Sengoku,13,amiral,0,Hito Hito no Mi Model Daibutsu,Mythical Zoan,armement,Unknown,79,279,true
+56,Monkey D. Garp,13,vice-amiral,0,,,,Goa Kingdom,78,287,true
+57,Borsalino,13,amiral,0,Pika Pika no Mi,Logia,armement,Unknown,58,302,true
+58,Dracule Mihawk,14,captain,3590000000,,,,Unknown,43,198,true
+59,Rocks D. Xebec,15,captain,0,,,,Unknown,60,280,false
+60,Silver Axe,15,combattant,0,,,,Unknown,55,265,false

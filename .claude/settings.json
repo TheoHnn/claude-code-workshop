@@ -1,0 +1,20 @@
+{
+  "customCommands": ["data-quality", "bounty-report", "monitor-bounties", "sql-review"],
+  "permissions": {
+    "allow": ["read", "write"],
+    "paths": ["."]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/pre-tool-use.py"
+          }
+        ]
+      }
+    ]
+  }
+}
