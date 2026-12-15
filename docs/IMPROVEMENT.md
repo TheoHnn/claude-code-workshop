@@ -19,5 +19,4 @@ Backlog of everything that could be better. Move items to a change file once don
 - Reuse `project-docs` skill + `docs_guard` hook as material for the Intermediate level (skills + hooks steps).
 
 ## Open questions
-- Development plan D1–D4.
 - Session dates: not scheduled yet (owner, 2026-12-15).

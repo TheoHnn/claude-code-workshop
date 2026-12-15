@@ -1,7 +1,7 @@
 # Progress
 
 ## Current status
-- **Phase:** Development plan written — waiting for answers to D1–D4 before Phase 0
+- **Phase:** Development plan validated — Phase 0 (common base) next
 - **Branch:** `rebuild/workshop-v2`
 - **Last update:** 2026-12-15
 - **Health:** 🟢 on track
@@ -10,7 +10,7 @@
 | Milestone | Target date | Status |
 |---|---|---|
 | Framing validated | — | ✅ |
-| Development plan validated | — | 🟡 D1–D4 open |
+| Development plan validated | — | ✅ |
 | Phase 0 — common base | — | ⬜ |
 | Phase 1 — Beginner ×3 | — | ⬜ |
 | Phase 2 — Intermediate ×3 | — | ⬜ |
@@ -26,7 +26,7 @@
 - Development plan ([framing/development_plan.md](../framing/development_plan.md))
 
 ## In progress
-- Owner review of the development plan (D1 workspace location, D2 shared steps, D3 slides, D4 data volume)
+- Nothing — ready to start Phase 0
 
 ## Next steps
 - Phase 0: `pyproject.toml` + `uv.lock`, `setup/check_env.py`, `workshop.py`, checks framework, step format, data pipelines

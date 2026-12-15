@@ -70,11 +70,11 @@ Pour **chaque parcours** (DE One Piece, DS Pokémon, DA Marvel) :
 
 ---
 
-## Questions ouvertes ❓
+## Décisions 🔒
 
-| # | Question | Options |
+| # | Question | Décision |
 |---|---|---|
-| D1 | **Où vit le `workspace/` du participant ?** Si c'est dans le repo, Claude lancé dans `workspace/` peut aller lire `../tracks/*/solutions/` | (a) ⭐ hors du repo (`~/claude-workshop/<parcours>-<niveau>/`), chemin affiché par `workshop.py` · (b) dans le repo (`workspace/`, gitignoré) + règles de refus de lecture sur `solutions/` |
-| D2 | **Étapes communes (B1–B4 quasi identiques entre parcours)** | (a) ⭐ un gabarit commun + des variantes par parcours, assemblés par un script → un seul endroit à maintenir, le participant voit un fichier par étape · (b) un fichier écrit à la main par parcours (duplication) |
-| D3 | **Slides PowerPoint** | (a) ⭐ j'écris le contenu et génère un `.pptx` de base (python-pptx), vous faites la mise en forme · (b) j'écris uniquement le contenu slide par slide, vous montez le PowerPoint |
-| D4 | **Volume de données** | ⭐ DE ~5–20 k lignes · DS ~800 Pokémon / 50 k combats · DA ~16 k personnages : réaliste et exécution < 10 s |
+| D1 | **Où vit le dossier de travail du participant ?** | **Hors du repo** : `~/claude-workshop/<parcours>-<niveau>/`, créé et affiché par `workshop.py start`. Claude ne voit que le projet, pas les corrigés |
+| D2 | **Étapes communes (B1–B4)** | **Gabarit commun + variantes par parcours**, assemblés par un script en un fichier par étape |
+| D3 | **Slides PowerPoint** | **J'écris, je génère et je fais la mise en forme**, avec le thème (couleurs, polices, mises en page) repris du PowerPoint eXalt Value de Théo. Seul le thème est réutilisé, jamais le contenu (document personnel) |
+| D4 | **Volume de données** | DE ~5–20 k lignes · DS ~800 Pokémon / 50 k combats · DA ~16 k personnages, exécution < 10 s |
