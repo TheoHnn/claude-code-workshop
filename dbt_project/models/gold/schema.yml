@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  # ─────────────────────────────────────────────
+  # COUCHE GOLD — Métriques métier pour le dashboard Marine Central
+  # Règle : agrégations finales, KPIs, classements — matérialisé en TABLE
+  # ─────────────────────────────────────────────
+
+  - name: gold_crew_analytics
+    description: "KPIs complets par équipage actif — threat_index, devil_fruit_rate, haki_rate, awakening_rate, avg_bounty_per_member"
+    columns:
+      - name: crew_id
+        tests: [not_null, unique]
+      - name: crew_name
+        tests: [not_null]
+      - name: threat_level
+        tests:
+          - accepted_values:
+              values: ['Low', 'Medium', 'High', 'Critical']
+      - name: devil_fruit_rate
+        description: "Ratio membres avec fruit du démon / crew_size (0–1)"
+      - name: haki_rate
+        description: "Ratio membres maîtrisant le haki / crew_size (0–1)"
+      - name: awakening_rate
+        description: "Ratio fruits éveillés / membres porteurs de fruit (0–1)"
+      - name: avg_bounty_per_member
+        description: "Bounty moyen par membre en Berries"
+      - name: threat_index
+        description: "Score composite de menace (0–1) : bounty 50% + devil_fruit_rate 30% + haki_rate 20%"
+
+  - name: gold_bounty_evolution
+    description: "Évolution chronologique des primes avec détection des pics de menace (>200%)"
+    columns:
+      - name: record_id
+        tests: [not_null, unique]
+      - name: character_id
+        tests: [not_null]
+      - name: bounty_amount
+        tests: [not_null]
+      - name: bounty_pct_change
+        description: "Progression en % — NULL pour la première prime"
+      - name: is_threat_spike
+        description: "TRUE si bounty_pct_change > 200% — déclenche une alerte Marine"
+      - name: increase_category
+        description: "Catégorie de l'augmentation : Spike critique / Forte hausse / Hausse modérée / Hausse faible / Prime initiale"
+
+  - name: gold_regional_threat
+    description: "Tableau de bord sécurité par région maritime — équipages, incidents, couverture Marine"
+    columns:
+      - name: sea_region
+        tests: [not_null, unique]
+      - name: avg_threat_index
+        description: "Threat index moyen des équipages actifs de la région"
+      - name: critical_crews
+        description: "Nombre d'équipages classés Critical dans la région"
+      - name: unresolved_incidents
+        description: "Nombre d'incidents non résolus"
+      - name: marine_officer_count
+        description: "Nombre d'officiers Marine actifs dans la région"
+      - name: regional_alert_level
+        description: "Niveau d'alerte calculé : DANGER EXTRÊME / DANGER ÉLEVÉ / SURVEILLANCE RENFORCÉE / SURVEILLANCE STANDARD"
+
+  - name: gold_pirate_power_ranking
+    description: "Classement individuel des pirates vivants — power_score composite, rang régional et global"
+    columns:
+      - name: character_id
+        tests: [not_null, unique]
+      - name: power_score
+        description: "Score de puissance composite (0–1) : bounty 60% + haki 25% + devil_fruit 15%"
+      - name: regional_rank
+        description: "Rang par bounty dans la région maritime"
+      - name: global_rank
+        description: "Rang global par bounty parmi les pirates vivants"

@@ -1,0 +1,16 @@
+officer_id,name,rank,assigned_region,fighting_power,haki_types,is_active
+1,Monkey D. Garp,vice-amiral,East Blue,95,observation+armement+conquérant,true
+2,Sengoku,amiral,Grand Line,98,observation+armement+conquérant,false
+3,Sakazuki,amiral,New World,99,observation+armement+conquérant,true
+4,Kuzan,amiral,Grand Line,97,observation+armement,false
+5,Borsalino,amiral,New World,96,observation+armement,true
+6,Smoker,vice-amiral,Grand Line,72,observation+armement,true
+7,Tashigi,capitaine,Grand Line,55,observation+armement,true
+8,Coby,contre-amiral,East Blue,68,observation+armement+conquérant,true
+9,Issho,amiral,New World,95,observation+armement,true
+10,Aramaki,amiral,New World,94,observation+armement,true
+11,Hina,contre-amiral,South Blue,60,observation,true
+12,Tsuru,vice-amiral,West Blue,78,observation+armement,false
+13,Momonga,vice-amiral,North Blue,74,observation+armement,true
+14,Onigumo,vice-amiral,Grand Line,70,armement,true
+15,Doberman,vice-amiral,South Blue,71,observation+armement,true
