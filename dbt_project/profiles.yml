@@ -1,7 +1,0 @@
-one_piece:
-  target: dev
-  outputs:
-    dev:
-      type: duckdb
-      path: "{{ env_var('DBT_DUCKDB_PATH', '../one_piece.duckdb') }}"
-      threads: 4

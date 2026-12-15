@@ -1,19 +1,11 @@
 {
   "permissions": {
-    "allow": ["Read", "Write"]
+    "allow": [
+      "Read",
+      "Write"
+    ]
   },
   "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-tool-use.py\""
-          }
-        ]
-      }
-    ],
     "PostToolUse": [
       {
         "matcher": "Write|Edit|NotebookEdit",
