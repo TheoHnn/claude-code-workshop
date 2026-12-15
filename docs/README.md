@@ -13,7 +13,7 @@ Project tracking documentation for the **Claude Code workshop** rebuild. Keep it
 | [decisions/](decisions/) | Architecture Decision Records |
 | [changes/](changes/) | One file per meaningful modification |
 
-Workshop framing (French working document): [../framing/workshop_plan.md](../framing/workshop_plan.md)
+Workshop framing (French working documents): [../framing/workshop_plan.md](../framing/workshop_plan.md) · [../framing/development_plan.md](../framing/development_plan.md)
 
 ## Decision index
 
@@ -22,3 +22,6 @@ Workshop framing (French working document): [../framing/workshop_plan.md](../fra
 | [001](decisions/001-workshop-framing.md) | Workshop framing: 3 tracks × 3 independent levels, English, standalone | Accepted |
 | [002](decisions/002-python-312-and-uv.md) | Python 3.12 managed with uv | Accepted |
 | [003](decisions/003-docs-guard-hook.md) | Enforce docs updates with a Stop hook + project-docs skill | Accepted |
+| [004](decisions/004-archive-legacy-v1.md) | Archive the first workshop version (`legacy-v1`), then delete it | Accepted |
+| [005](decisions/005-build-order-by-level.md) | Build the workshop level by level | Accepted |
+| [006](decisions/006-pokemon-data-pokeapi.md) | Pokémon data: PokéAPI stats + simulated battles | Accepted |

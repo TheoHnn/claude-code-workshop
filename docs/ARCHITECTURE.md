@@ -1,17 +1,16 @@
 # Architecture
 
 ## Overview
-Hands-on Claude Code workshop for data profiles (Data Engineer, Data Scientist, Data Analyst) who have barely used it. Three pop-culture tracks (One Piece DE, Pokémon DS, Marvel DA), each with three independent levels (Beginner / Intermediate / Advanced). Fully standalone and local. The target design is in [../framing/workshop_plan.md](../framing/workshop_plan.md); the current repo still contains first-version content.
+Hands-on Claude Code workshop for data profiles (Data Engineer, Data Scientist, Data Analyst) who have barely used it. Three pop-culture tracks (One Piece DE, Pokémon DS, Marvel DA), each with three independent levels (Beginner / Intermediate / Advanced). Fully standalone and local. The target design is in [../framing/workshop_plan.md](../framing/workshop_plan.md) and [../framing/development_plan.md](../framing/development_plan.md). The first version is archived at tag `legacy-v1`.
 
 ## Components
 | Component | Path | Responsibility |
 |---|---|---|
 | Framing document | `framing/workshop_plan.md` | Validated decisions and per-level plan |
+| Development plan | `framing/development_plan.md` | Build phases 0–5 |
 | Project docs | `docs/` | Project tracking (this folder) |
 | Docs skill | `.claude/skills/project-docs/` | Creates / updates `docs/` from templates |
 | Docs guard hook | `.claude/hooks/docs_guard.py` | Records codebase edits, makes Claude update `docs/` before stopping |
-| Legacy SQL linter hook | `.claude/hooks/pre-tool-use.py` | First-version hook — to be replaced |
-| Legacy content | `dbt_project/`, `src/`, `steps/`, `data/` | First-version workshop — to be replaced |
 
 ## Data flow
 ```

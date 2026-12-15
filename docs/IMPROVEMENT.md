@@ -9,12 +9,15 @@ Backlog of everything that could be better. Move items to a change file once don
 | 2 | `docs_guard` does not track edits made through Bash (`sed`, heredocs, scripts) | Some codebase changes may go undocumented | 2026-12-15 | Accepted limitation |
 | 3 | `docs_guard` hook calls `python` from PATH; a broken venv on PATH breaks all hooks | Hooks silently fail | 2026-12-15 | Open |
 
+| 4 | A hook pointing to a missing script blocks every Edit/Write | Lesson for the workshop: remove hook declarations before deleting their scripts | 2026-12-15 | Noted — FAQ candidate |
+
 ## Tech debt
-- Legacy first-version content still in the repo: `.claude/commands/` (bounty-report, data-quality, sql-review), `.claude/hooks/pre-tool-use.py`, `dbt_project/`, `src/`, `steps/`, root `CLAUDE.md` / `README.md`.
-- Dependencies still in `requirements.txt` (no `pyproject.toml` / `uv.lock`).
+- Dependencies still in `requirements.txt` (no `pyproject.toml` / `uv.lock`) — plan 0.1.
+- `.claude/settings.local.json` is tracked by git although it is personal.
 
 ## Ideas
 - Reuse `project-docs` skill + `docs_guard` hook as material for the Intermediate level (skills + hooks steps).
 
 ## Open questions
-- TODO: dates of the test session and live session?
+- Development plan D1–D4.
+- Session dates: not scheduled yet (owner, 2026-12-15).

@@ -2,6 +2,7 @@
 
 Newest first. Format: `- YYYY-MM-DD — type(scope): summary — [details](changes/YYYY-MM-DD-title.md)`
 
+- 2026-12-15 — refactor(repo): archive legacy as `legacy-v1`, remove it, add development plan — [details](changes/2026-12-15-legacy-removal-and-development-plan.md)
 - 2026-12-15 — refactor(env): Python 3.12 + uv, remove broken venv, clean settings.json — [details](changes/2026-12-15-python-env-and-settings-cleanup.md)
 - 2026-12-15 — feat(harness): project-docs skill + docs_guard hook, docs/ initialised — [details](changes/2026-12-15-docs-harness.md)
 - 2026-12-15 — docs(framing): workshop framing document with decisions Q1–Q9 — [details](changes/2026-12-15-workshop-framing.md)

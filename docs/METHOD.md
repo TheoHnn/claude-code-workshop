@@ -27,7 +27,7 @@
 ## Working with Claude Code
 - Context files: `CLAUDE.md`, `docs/`, `framing/workshop_plan.md`
 - Skills: `project-docs` (`.claude/skills/project-docs/`)
-- Hooks: `docs_guard.py` (PostToolUse record + Stop check), `pre-tool-use.py` (legacy SQL linter)
+- Hooks: `docs_guard.py` (PostToolUse record + Stop check)
 - Agents: none yet
 
 ## Definition of Done
