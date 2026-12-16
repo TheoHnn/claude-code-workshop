@@ -1,0 +1,4 @@
+# Local secrets — never commit, never share.
+MARINE_HQ_API_URL=https://hq.marine.invalid/api
+MARINE_HQ_API_TOKEN=mhq_live_9f3c2b7a1e8d4f6c0b5a2e7d9c1f3a8b
+DEN_DEN_MUSHI_WEBHOOK=https://hooks.marine.invalid/T0000/B0000/XXXXXXXX

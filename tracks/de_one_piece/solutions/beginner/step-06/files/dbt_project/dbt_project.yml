@@ -1,0 +1,21 @@
+name: marine_intelligence
+version: "0.1.0"
+config-version: 2
+profile: marine
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Date of the raw extract: updates dated after it are data entry errors.
+  extract_date: "2026-12-31"
+
+models:
+  marine_intelligence:
+    bronze:
+      +materialized: table
+    silver:
+      +materialized: table

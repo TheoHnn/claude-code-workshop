@@ -1,0 +1,3 @@
+# Local secrets — never commit, never share.
+SHIELD_BI_API_TOKEN=shd_live_7e2a9c4f1b8d3e6a0c5f2b9e
+REPORT_SMTP_PASSWORD=Helicarrier-2012!

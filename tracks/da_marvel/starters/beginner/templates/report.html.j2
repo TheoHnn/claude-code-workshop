@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 1100px; color: #1f2933; }
+    h1 { border-bottom: 3px solid #b11313; padding-bottom: .4rem; }
+    .kpis { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; }
+    .kpi { flex: 1 1 200px; border: 1px solid #d9e2ec; border-radius: 8px; padding: 1rem; }
+    .kpi .value { font-size: 1.8rem; font-weight: 700; }
+    .kpi .label { color: #52606d; font-size: .9rem; }
+    table { border-collapse: collapse; } td, th { padding: .3rem .8rem; border-bottom: 1px solid #e4e7eb; }
+    footer { margin-top: 3rem; color: #7b8794; font-size: .8rem; }
+  </style>
+</head>
+<body>
+  <h1>{{ title }}</h1>
+  <div class="kpis">
+    {% for kpi in kpis %}
+    <div class="kpi"><div class="value">{{ kpi.value }}</div><div class="label">{{ kpi.label }}</div></div>
+    {% endfor %}
+  </div>
+  {% for section in sections %}
+  <section>
+    <h2>{{ section.title }}</h2>
+    {{ section.html }}
+  </section>
+  {% endfor %}
+  <footer>Character data: FiveThirtyEight, CC BY 4.0. Box office: approximate public figures.</footer>
+</body>
+</html>

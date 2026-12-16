@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: silver_crews
+    description: Pirate crews, typed, regions normalised.
+    columns:
+      - name: crew_id
+        tests: [unique, not_null]
+      - name: sea_region
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['East Blue', 'West Blue', 'North Blue', 'South Blue', 'Grand Line', 'New World']
+      - name: threat_level
+        tests:
+          - accepted_values:
+              values: ['Low', 'Medium', 'High', 'Critical']
+
+  - name: silver_characters
+    description: One row per pirate, deduplicated, regions normalised, unknown crews nulled.
+    columns:
+      - name: character_id
+        tests: [unique, not_null]
+      - name: crew_id
+        description: NULL when the raw crew_id points to an unknown crew (see raw_crew_id).
+        tests:
+          - relationships:
+              to: ref('silver_crews')
+              field: crew_id
+      - name: sea_region
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['East Blue', 'West Blue', 'North Blue', 'South Blue', 'Grand Line', 'New World']
+      - name: devil_fruit_type
+        tests:
+          - accepted_values:
+              values: ['Paramecia', 'Zoan', 'Logia']
+      - name: current_bounty
+        tests: [not_null]
+
+  - name: silver_bounty_history
+    description: One row per bounty update, bounty parsed to BIGINT, future-dated rows excluded.
+    columns:
+      - name: history_id
+        tests: [unique, not_null]
+      - name: bounty
+        tests: [not_null]
+      - name: character_id
+        tests:
+          - relationships:
+              to: ref('silver_characters')
+              field: character_id

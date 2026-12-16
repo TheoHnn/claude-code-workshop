@@ -1,0 +1,14 @@
+[project]
+name = "mcu-report"
+version = "0.1.0"
+description = "HTML report on Marvel characters and MCU films for the S.H.I.E.L.D. board."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb>=1.1",
+    "pandas>=2.2",
+    "plotly>=5.24",
+    "jinja2>=3.1",
+]
+
+[tool.uv]
+package = false

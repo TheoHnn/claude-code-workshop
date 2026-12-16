@@ -1,0 +1,13 @@
+[project]
+name = "marine-intelligence-pipeline"
+version = "0.1.0"
+description = "Marine HQ data pipeline: pirate crews, bounties, threat levels."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "dbt-core>=1.9,<1.11",
+    "dbt-duckdb>=1.9,<1.11",
+    "duckdb>=1.1",
+]
+
+[tool.uv]
+package = false
