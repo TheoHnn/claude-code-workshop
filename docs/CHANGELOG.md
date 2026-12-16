@@ -2,6 +2,7 @@
 
 Newest first. Format: `- YYYY-MM-DD — type(scope): summary — [details](changes/YYYY-MM-DD-title.md)`
 
+- 2026-12-16 — chore: `.gitattributes` forces LF line endings (Windows participants with `autocrlf` got CRLF CSVs / lock files)
 - 2026-12-16 — feat(tracks): Phase 1 — Beginner level playable on DE / DS / DA (data, starters, steps, solutions, checks) — [details](changes/2026-12-16-phase-1-beginner-level.md)
 - 2026-12-16 — feat(cli): Phase 0 common base — workshop CLI, checks, step builder, defects toolkit, uv project — [details](changes/2026-12-16-phase-0-common-base.md)
 - 2026-12-15 — docs(plan): settle D1–D4 (workspace outside repo, shared step templates, styled slides, data volume) — [decision 007](decisions/007-development-plan-choices.md)
