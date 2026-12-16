@@ -25,6 +25,8 @@ pythonpath = ["."]
 [tool.ruff]
 line-length = 120
 target-version = "py312"
+# Participant project code (separate projects, intentionally imperfect starters).
+extend-exclude = ["tracks/*/starters", "tracks/*/solutions"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]

@@ -1,8 +1,10 @@
 """Build participant step files from shared Jinja templates.
 
-Sources: ``authoring/steps_src/<level>/NN-slug.md`` (one template shared by all
-tracks, with ``{% if track.short == "de" %}`` blocks for track variants).
-Output:  ``tracks/<track>/steps/<level>/NN-slug.md`` (never edit by hand).
+Sources (one template shared by all tracks, with ``{% if track.short == "de" %}``
+blocks for track variants) → outputs (never edit by hand):
+
+* ``authoring/steps_src/<level>/NN-slug.md``     → ``tracks/<track>/steps/<level>/NN-slug.md``
+* ``authoring/solutions_src/<level>/step-NN.md`` → ``tracks/<track>/solutions/<level>/step-NN/SOLUTION.md``
 
 A template that renders to an empty document for a track is skipped for it.
 
@@ -22,7 +24,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from workshop_cli.config import LEVELS, Paths, Track, load_tracks
 
-GENERATED_HEADER = "<!-- Generated from authoring/steps_src/{source} — edit the template, not this file. -->\n"
+GENERATED_HEADER = "<!-- Generated from authoring/{source} — edit the template, not this file. -->\n"
 
 
 @dataclass(frozen=True)
@@ -51,15 +53,26 @@ def template_context(track: Track, level: str) -> dict:
     }
 
 
-def render_steps(paths: Paths, source_dir: Path) -> list[BuiltStep]:
+def step_output(track: Track, level: str, template_file: Path) -> Path:
+    """Output path of a step template."""
+    return track.steps_dir(level) / template_file.name
+
+
+def solution_output(track: Track, level: str, template_file: Path) -> Path:
+    """Output path of a solution template (``step-NN.md`` → ``step-NN/SOLUTION.md``)."""
+    return track.solutions_dir(level) / template_file.stem / "SOLUTION.md"
+
+
+def render_steps(paths: Paths, source_dir: Path, output_for=step_output) -> list[BuiltStep]:
     """Render every template for every track.
 
     Args:
         paths: Workshop paths (tracks are read from ``paths.tracks_dir``).
-        source_dir: Templates root (``authoring/steps_src``).
+        source_dir: Templates root (``authoring/steps_src`` or ``authoring/solutions_src``).
+        output_for: Maps ``(track, level, template_file)`` to the output path.
 
     Returns:
-        Rendered steps (not written).
+        Rendered files (not written).
     """
     environment = Environment(
         loader=FileSystemLoader(source_dir),
@@ -85,8 +98,8 @@ def render_steps(paths: Paths, source_dir: Path) -> list[BuiltStep]:
                     BuiltStep(
                         track_id=track.id,
                         level=level,
-                        output=track.steps_dir(level) / template_file.name,
-                        content=GENERATED_HEADER.format(source=relative) + rendered,
+                        output=output_for(track, level, template_file),
+                        content=GENERATED_HEADER.format(source=f"{source_dir.name}/{relative}") + rendered,
                     )
                 )
     return built
@@ -119,14 +132,17 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     paths = Paths.default()
-    built = render_steps(paths, paths.repo_root / "authoring" / "steps_src")
+    authoring_dir = paths.repo_root / "authoring"
+    built = render_steps(paths, authoring_dir / "steps_src") + render_steps(
+        paths, authoring_dir / "solutions_src", output_for=solution_output
+    )
     if args.check:
         stale = stale_steps(built)
         for path in stale:
             print(f"stale: {path.relative_to(paths.repo_root).as_posix()}")
         return 1 if stale else 0
     changed = write_steps(built)
-    print(f"{len(built)} step file(s) rendered, {changed} changed.")
+    print(f"{len(built)} file(s) rendered (steps + solutions), {changed} changed.")
     return 0
 
 

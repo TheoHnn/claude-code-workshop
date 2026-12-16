@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from authoring.build_steps import render_steps, stale_steps, write_steps
+from authoring.build_steps import render_steps, solution_output, stale_steps, write_steps
 from authoring.defects import (
     Defect,
     DefectRegistry,
@@ -36,6 +36,18 @@ def test_render_steps_uses_track_variants_and_skips_empty(fake_paths, tmp_path):
     assert write_steps(built) == 1
     assert stale_steps(built) == []
     assert write_steps(built) == 0
+
+
+def test_render_solutions_go_to_step_folders(fake_paths, tmp_path):
+    source = tmp_path / "solutions_src" / "beginner"
+    source.mkdir(parents=True)
+    (source / "step-03.md").write_text("# Solution for {{ track.id }}\n", encoding="utf-8")
+
+    built = render_steps(fake_paths, tmp_path / "solutions_src", output_for=solution_output)
+
+    expected = fake_paths.tracks_dir / "demo_track" / "solutions" / "beginner" / "step-03" / "SOLUTION.md"
+    assert [step.output for step in built] == [expected]
+    assert "authoring/solutions_src/beginner/step-03.md" in built[0].content
 
 
 def sample_frame() -> pd.DataFrame:
