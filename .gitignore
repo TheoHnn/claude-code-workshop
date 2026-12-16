@@ -222,3 +222,6 @@ __marimo__/
 
 # Workshop CLI local state
 .workshop_state.json
+
+# Authoring download cache
+authoring/.cache/
