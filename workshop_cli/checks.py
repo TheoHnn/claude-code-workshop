@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -139,15 +140,45 @@ def conventional_commits(min_count: int) -> Check:
     return check
 
 
-def command_succeeds(command: list[str], label: str, timeout: int = 300) -> Check:
-    """Check that a command exits with code 0 in the workspace."""
+def contains_at_least(relative: str, keywords: list[str], minimum: int, label: str | None = None) -> Check:
+    """Check that a file mentions at least ``minimum`` of the keywords (case-insensitive)."""
+    name = label or f"{relative} mentions {minimum}+ of: {', '.join(keywords)}"
+
+    def check(context: CheckContext) -> CheckResult:
+        target = context.path(relative)
+        if not target.is_file():
+            return CheckResult(name, False, f"{relative} not found")
+        content = target.read_text(encoding="utf-8", errors="replace").lower()
+        found = [keyword for keyword in keywords if keyword.lower() in content]
+        return CheckResult(name, len(found) >= minimum, f"found {len(found)}: {', '.join(found) or 'none'}")
+
+    return check
+
+
+def not_committed(relative: str, label: str | None = None) -> Check:
+    """Check that a file is not tracked by git (e.g. ``.env``)."""
+    name = label or f"{relative} is not committed"
+
+    def check(context: CheckContext) -> CheckResult:
+        tracked = run_git(["ls-files", "--", relative], context.workspace).strip()
+        if tracked:
+            return CheckResult(name, False, f"{relative} is tracked: `git rm --cached {relative}`")
+        return CheckResult(name, True)
+
+    return check
+
+
+def command_succeeds(command: list[str], label: str, timeout: int = 300, cwd: str = ".") -> Check:
+    """Check that a command exits with code 0 in the workspace (or a sub-folder ``cwd``)."""
 
     def check(context: CheckContext) -> CheckResult:
         executable = shutil.which(command[0]) or command[0]
+        environment = {key: value for key, value in os.environ.items() if key != "VIRTUAL_ENV"}
         try:
             result = subprocess.run(
                 [executable, *command[1:]],
-                cwd=context.workspace,
+                cwd=context.workspace / cwd,
+                env=environment,
                 capture_output=True,
                 text=True,
                 encoding="utf-8",

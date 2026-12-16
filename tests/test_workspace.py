@@ -35,6 +35,16 @@ def test_start_creates_git_workspace_outside_repo(fake_paths):
     assert load_state(fake_paths).level == "beginner"
 
 
+def test_start_renames_template_dotfiles_and_ignores_env(fake_paths):
+    track = find_track(fake_paths, "dm")
+    workspace = start_workspace(fake_paths, track, "beginner").workspace_path
+
+    assert (workspace / ".env").is_file() and (workspace / ".gitignore").is_file()
+    assert not (workspace / "_env").exists()
+    tracked = run_git(["ls-files"], workspace).split()
+    assert ".gitignore" in tracked and ".env" not in tracked
+
+
 def test_start_refuses_existing_workspace_without_force(fake_paths):
     track = find_track(fake_paths, "dm")
     start_workspace(fake_paths, track, "beginner")

@@ -10,14 +10,16 @@ from workshop_cli.checks import (
     any_file,
     command_succeeds,
     contains_all,
+    contains_at_least,
     conventional_commits,
     file_exists,
     hook_configured,
+    not_committed,
     permission_rule,
     run_checks,
 )
 from workshop_cli.config import find_track
-from workshop_cli.workspace import commit_all, start_workspace
+from workshop_cli.workspace import commit_all, run_git, start_workspace
 
 
 def make_context(fake_paths) -> CheckContext:
@@ -40,6 +42,28 @@ def test_contains_all_is_case_insensitive(fake_paths):
     assert contains_all("CLAUDE.md", ["glossary", "BOUNTY"])(context).passed
     result = contains_all("CLAUDE.md", ["glossary", "haki"])(context)
     assert not result.passed and "haki" in result.detail
+
+
+def test_contains_at_least(fake_paths):
+    context = make_context(fake_paths)
+    (context.workspace / "IMPROVEMENT.md").write_text("Duplicate rows; NULL bounties", encoding="utf-8")
+    assert contains_at_least("IMPROVEMENT.md", ["duplicate", "null", "leak"], minimum=2)(context).passed
+    assert not contains_at_least("IMPROVEMENT.md", ["duplicate", "leak", "unit"], minimum=2)(context).passed
+
+
+def test_not_committed_detects_tracked_secret(fake_paths):
+    context = make_context(fake_paths)
+    assert not_committed(".env")(context).passed
+    run_git(["add", "-f", ".env"], context.workspace)
+    commit_all(context.workspace, "chore: oops")
+    assert not not_committed(".env")(context).passed
+
+
+def test_command_succeeds_in_subfolder(fake_paths):
+    context = make_context(fake_paths)
+    script = "import pathlib, sys; sys.exit(0 if pathlib.Path('main.py').is_file() else 1)"
+    assert command_succeeds([sys.executable, "-c", script], "in src", cwd="src")(context).passed
+    assert not command_succeeds([sys.executable, "-c", script], "at root")(context).passed
 
 
 def test_any_file_glob(fake_paths):

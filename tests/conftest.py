@@ -30,6 +30,8 @@ def fake_paths(tmp_path: Path) -> Paths:
         encoding="utf-8",
     )
     (track / "starters" / "beginner" / "src" / "main.py").write_text("print('hi')\n", encoding="utf-8")
+    (track / "starters" / "beginner" / "_env").write_text("TOKEN=secret\n", encoding="utf-8")
+    (track / "starters" / "beginner" / "_gitignore").write_text(".env\n", encoding="utf-8")
     for number, name in ((1, "one.txt"), (2, "two.txt")):
         files = track / "solutions" / "beginner" / f"step-{number:02d}" / "files"
         files.mkdir(parents=True)

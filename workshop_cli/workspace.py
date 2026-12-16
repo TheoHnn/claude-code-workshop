@@ -28,6 +28,16 @@ _GIT_IDENTITY = [
 ]
 _COPY_IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", ".venv", "target")
 _STEP_DIR_PATTERN = re.compile(r"^step-(\d+)$")
+# Starters store dotfiles under template names so they are versioned in the workshop
+# repo (a real `.gitignore` would hide the starter's own `.env` from it).
+TEMPLATE_RENAMES = {"_gitignore": ".gitignore", "_env": ".env"}
+
+
+def _rename_templates(root: Path) -> None:
+    """Rename template dotfiles (``_gitignore`` → ``.gitignore``...) everywhere under root."""
+    for template_name, real_name in TEMPLATE_RENAMES.items():
+        for template in root.rglob(template_name):
+            template.replace(template.with_name(real_name))
 
 
 @dataclass
@@ -162,6 +172,7 @@ def start_workspace(paths: Paths, track: Track, level: str, force: bool = False)
 
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(starter, target, ignore=_COPY_IGNORE)
+    _rename_templates(target)
     run_git(["init", "-q", "-b", "main"], target)
     commit_all(target, f"{TOOL_COMMIT_PREFIX} start {track.id} {level}")
 
@@ -232,6 +243,7 @@ def apply_solution(
         files_dir = folder / "files"
         if files_dir.is_dir():
             shutil.copytree(files_dir, workspace, dirs_exist_ok=True, ignore=_COPY_IGNORE)
+            _rename_templates(workspace)
     commit_all(workspace, f"{TOOL_COMMIT_PREFIX} apply solution up to step {up_to_step}")
 
     state.solution_step = max(state.solution_step, up_to_step)
