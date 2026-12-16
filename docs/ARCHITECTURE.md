@@ -15,6 +15,8 @@ Hands-on Claude Code workshop for data profiles (Data Engineer, Data Scientist, 
 | Checks framework | `workshop_cli/checks.py` | Definition of Done check factories, loaded from `tracks/<id>/checks/<level>.py` |
 | Step builder | `authoring/build_steps.py` | Jinja templates `authoring/steps_src/` → `tracks/<id>/steps/` |
 | Defects toolkit | `authoring/defects.py` | Seeded defect injectors + registry with history → `facilitator/defects_registry.*` |
+| Data builders | `authoring/data/build_{de,ds,da}.py`, `build_all.py` | Download / generate raw data, inject defects → `tracks/*/starters/<level>/data/raw/` |
+| Solution templates | `authoring/solutions_src/<level>/step-NN.md` | → `tracks/*/solutions/<level>/step-NN/SOLUTION.md` |
 | Tracks | `tracks/<id>/track.toml` | Track metadata + template variables |
 | Facilitator kit | `facilitator/` | Run sheet, FAQ, defects registry |
 

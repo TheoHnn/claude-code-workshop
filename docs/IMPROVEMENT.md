@@ -12,7 +12,10 @@ Backlog of everything that could be better. Move items to a change file once don
 | 4 | A hook pointing to a missing script blocks every Edit/Write | Lesson for the workshop: remove hook declarations before deleting their scripts | 2026-12-15 | Noted — FAQ candidate |
 
 | 5 | `skip` overlays only add/overwrite files; a solution cannot delete a file | Solutions that remove files need another mechanism | 2026-12-16 | Open — add a `delete.txt` per step if needed |
-| 6 | Track `[vars]` (key_file, run_command) are guesses until starters exist | Step 1 may point to a wrong file | 2026-12-16 | Open — fix in Phase 1.2 |
+| 6 | Track `[vars]` (key_file, run_command) are guesses until starters exist | Step 1 may point to a wrong file | 2026-12-16 | Fixed in Phase 1 |
+| 7 | Solutions and defects registry are public in the repo | A participant can read the answers | 2026-12-16 | Accepted (good faith); could move to a private facilitator repo |
+| 8 | Steps never tested with a real Claude Code session (only via `skip`) | Prompts may behave differently, timing unknown | 2026-12-16 | Open — owner test session |
+| 9 | Windows console mangles non-ASCII in participant scripts' output | Cosmetic | 2026-12-16 | Mitigated — ASCII in printed messages |
 
 ## Tech debt
 - `.claude/settings.local.json` is tracked by git although it is personal.

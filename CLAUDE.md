@@ -32,14 +32,17 @@ Source repo of a hands-on **Claude Code workshop** for data profiles (Data Engin
 - `authoring/` — author tooling: `build_steps.py` (Jinja step templates → `tracks/*/steps/`), `defects.py` (defect injectors + registry), `STEP_FORMAT.md`, `steps_src/`
 - `tracks/<id>/` — `track.toml`, `steps/` (generated, never edit), `starters/<level>/`, `solutions/<level>/step-NN/{SOLUTION.md,files/}`, `checks/<level>.py`
 - `facilitator/` — run sheet, FAQ, defects registry (facilitators only)
-- Track dependencies live in each starter's own `pyproject.toml`, not in the root one.
+- Track dependencies live in each starter's own `pyproject.toml` + `uv.lock` (run `uv lock --system-certs` in the starter after changing deps).
+- Starter dotfiles are stored as `_gitignore` / `_env` (renamed by `start`).
+- Never let early-step solutions hint at the hidden defects (they are discovered in Step 6).
 
 ## Commands
 ```bash
 uv sync --all-groups --system-certs        # author env (--system-certs: TLS-intercepting proxy on this machine)
 uv run --no-sync pytest -q                 # tests
 uv run --no-sync ruff check .              # lint
-uv run --no-sync python -m authoring.build_steps          # rebuild step files from templates
+uv run --no-sync python -m authoring.data.build_all       # rebuild raw data of every track + defects registry
+uv run --no-sync python -m authoring.build_steps          # rebuild steps + SOLUTION.md from templates
 uv run --no-sync python -m authoring.build_steps --check  # fail if step files are stale
 uv run workshop.py doctor | tracks | start --track de --level beginner | status | check | skip --step N | reset
 ```

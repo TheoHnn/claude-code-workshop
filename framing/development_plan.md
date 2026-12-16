@@ -24,12 +24,12 @@ Pour **chaque parcours** (DE One Piece, DS Pokémon, DA Marvel) :
 
 | # | Livrable | Détail |
 |---|---|---|
-| 1.1 | Données | DE : données One Piece générées (personnages, équipages, historique des primes, signalements). DS : PokéAPI (stats, types) + combats simulés de façon déterministe. DA : FiveThirtyEight comic-characters (CC BY 4.0) + box-office MCU (sources publiques). Défauts Débutant injectés |
-| 1.2 | Starter | Projet partiel réaliste : données, code de départ incomplet, **pas** de CLAUDE.md, `docs/` vide, pas de `.claude/` |
-| 1.3 | Étapes B1–B7 | En anglais, selon le format 0.5 |
-| 1.4 | Indices + corrigés | 2 indices par étape + corrigé (prompts, code, pourquoi ça marche). État corrigé utilisable par `workshop.py skip` |
-| 1.5 | Checks | Definition of Done Débutant automatisée là où c'est possible |
-| 1.6 | Test | Parcours complet joué avec **Sonnet**, écarts notés dans `docs/` |
+| 1.1 | ✅ Données (14 défauts au registre) | DE : données One Piece générées (personnages, équipages, historique des primes, signalements). DS : PokéAPI (stats, types) + combats simulés de façon déterministe. DA : FiveThirtyEight comic-characters (CC BY 4.0) + box-office MCU (sources publiques). Défauts Débutant injectés |
+| 1.2 | ✅ Starter | Projet partiel réaliste : données, code de départ incomplet, **pas** de CLAUDE.md, `docs/` vide, pas de `.claude/` |
+| 1.3 | ✅ Étapes B1–B7 | En anglais, selon le format 0.5 |
+| 1.4 | ✅ Indices + corrigés | 2 indices par étape + corrigé (prompts, code, pourquoi ça marche). État corrigé utilisable par `workshop.py skip` |
+| 1.5 | ✅ Checks | Definition of Done Débutant automatisée là où c'est possible |
+| 1.6 | 🟡 Test | Bout en bout automatisé ✅ (via `skip`, 3/3 parcours verts). Reste : test réel par Théo en participant, puis avec **Sonnet** |
 
 **Jalon Phase 1** : les 3 niveaux Débutant sont jouables de bout en bout. ⏸️ Revue avec Théo avant la Phase 2.
 
