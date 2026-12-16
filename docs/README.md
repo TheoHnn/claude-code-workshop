@@ -26,3 +26,4 @@ Workshop framing (French working documents): [../framing/workshop_plan.md](../fr
 | [005](decisions/005-build-order-by-level.md) | Build the workshop level by level | Accepted |
 | [006](decisions/006-pokemon-data-pokeapi.md) | Pokémon data: PokéAPI stats + simulated battles | Accepted |
 | [007](decisions/007-development-plan-choices.md) | Development plan choices: workspace, shared steps, slides, data volume | Accepted |
+| [008](decisions/008-workshop-cli-design.md) | Workshop CLI and authoring tooling design | Accepted |

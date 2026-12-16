@@ -19,7 +19,9 @@
 | Tool | Usage |
 |---|---|
 | Python 3.12 | Runtime, pinned in `.python-version` |
-| uv | Environment and dependency management (`.venv/`) |
+| uv | Environment and dependency management (`.venv/`, `uv.lock`) |
+| pytest + ruff | Tests (`uv run --no-sync pytest -q`) and lint (`uv run --no-sync ruff check .`) |
+| Jinja2 | Shared step templates (`authoring/build_steps.py`) |
 | dbt + DuckDB | Data Engineering track |
 | pandas, scikit-learn, Streamlit | Data Science track |
 | DuckDB, Plotly | Data Analyst track |

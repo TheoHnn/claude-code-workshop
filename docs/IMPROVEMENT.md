@@ -5,14 +5,16 @@ Backlog of everything that could be better. Move items to a change file once don
 ## Known issues
 | # | Issue | Impact | Found on | Status |
 |---|---|---|---|---|
-| 1 | uv fails with `invalid peer certificate: UnknownIssuer` on this network; needs `--system-certs` | Participants on corporate networks may hit it during setup | 2026-12-15 | Open — document in setup README |
+| 1 | uv fails with `invalid peer certificate: UnknownIssuer` on this network; needs `--system-certs` | Participants on corporate networks may hit it during setup | 2026-12-15 | Mitigated — `doctor` detects it, `start` auto-retries, FAQ entry. Still to mention in participant README |
 | 2 | `docs_guard` does not track edits made through Bash (`sed`, heredocs, scripts) | Some codebase changes may go undocumented | 2026-12-15 | Accepted limitation |
 | 3 | `docs_guard` hook calls `python` from PATH; a broken venv on PATH breaks all hooks | Hooks silently fail | 2026-12-15 | Open |
 
 | 4 | A hook pointing to a missing script blocks every Edit/Write | Lesson for the workshop: remove hook declarations before deleting their scripts | 2026-12-15 | Noted — FAQ candidate |
 
+| 5 | `skip` overlays only add/overwrite files; a solution cannot delete a file | Solutions that remove files need another mechanism | 2026-12-16 | Open — add a `delete.txt` per step if needed |
+| 6 | Track `[vars]` (key_file, run_command) are guesses until starters exist | Step 1 may point to a wrong file | 2026-12-16 | Open — fix in Phase 1.2 |
+
 ## Tech debt
-- Dependencies still in `requirements.txt` (no `pyproject.toml` / `uv.lock`) — plan 0.1.
 - `.claude/settings.local.json` is tracked by git although it is personal.
 
 ## Ideas

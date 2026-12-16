@@ -27,8 +27,20 @@ Source repo of a hands-on **Claude Code workshop** for data profiles (Data Engin
 - Git: `type(scope): description`, types `feat`, `fix`, `refactor`, `docs`, `test`, `chore`.
 - Cross-platform: no `make`, no bash-only scripts for participants — use Python (`workshop.py`).
 
+## Repo layout
+- `workshop.py` + `workshop_cli/` — participant CLI, **stdlib only** (doctor, tracks, start, status, check, skip, reset)
+- `authoring/` — author tooling: `build_steps.py` (Jinja step templates → `tracks/*/steps/`), `defects.py` (defect injectors + registry), `STEP_FORMAT.md`, `steps_src/`
+- `tracks/<id>/` — `track.toml`, `steps/` (generated, never edit), `starters/<level>/`, `solutions/<level>/step-NN/{SOLUTION.md,files/}`, `checks/<level>.py`
+- `facilitator/` — run sheet, FAQ, defects registry (facilitators only)
+- Track dependencies live in each starter's own `pyproject.toml`, not in the root one.
+
 ## Commands
 ```bash
-uv venv --python 3.12 .venv           # create env
-uv pip install -r requirements.txt    # install deps (add --system-certs behind TLS-intercepting proxies)
+uv sync --all-groups --system-certs        # author env (--system-certs: TLS-intercepting proxy on this machine)
+uv run --no-sync pytest -q                 # tests
+uv run --no-sync ruff check .              # lint
+uv run --no-sync python -m authoring.build_steps          # rebuild step files from templates
+uv run --no-sync python -m authoring.build_steps --check  # fail if step files are stale
+uv run workshop.py doctor | tracks | start --track de --level beginner | status | check | skip --step N | reset
 ```
+Set `CLAUDE_WORKSHOP_HOME` to a temp folder when testing `start` locally.

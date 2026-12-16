@@ -10,13 +10,13 @@
 
 | # | Livrable | Contenu | Vérification |
 |---|---|---|---|
-| 0.1 | `pyproject.toml` + `uv.lock` | Remplace `requirements.txt`. Groupes de dépendances : `de` (dbt-duckdb), `ds` (scikit-learn, streamlit), `da` (duckdb, plotly, jinja2), `dev` (pytest, ruff), `mcp` (SDK MCP officiel) | `uv sync --group de` OK sur Windows |
-| 0.2 | `setup/check_env.py` | Vérifie Python 3.12, uv, git (Git for Windows), `claude` installé et connecté, accès réseau + conseil `--system-certs` si erreur TLS | Lancé sur un poste propre |
-| 0.3 | `workshop.py` (CLI multi-OS) | `start --track --level`, `status`, `check`, `skip --step N`, `reset`, `hint --step N` (affiche l'indice suivant) | Tests pytest de la CLI |
-| 0.4 | Framework de checks | Helpers réutilisables : fichier présent et non trivial, CLAUDE.md « réel » (≠ sortie brute de `/init`), docs présents, N commits conventionnels, commande qui réussit, hook actif, `.env` refusé… | Tests pytest |
-| 0.5 | Format des étapes | Gabarit Markdown commun (objective, concept, guiding questions, prompt tip, hints `<details>`, done when, going further) + gabarit de corrigé (prompts + code + why) | Relu par Théo |
-| 0.6 | Pipeline de données | Par parcours : `build_data.py` = téléchargement / génération des sources réelles → injection des défauts (seed fixe, reproductible) → registre des défauts généré (`facilitator/defects_registry.md`, historisé) | Deux exécutions = mêmes données |
-| 0.7 | Squelette animateur | `facilitator/` : guide, timing, FAQ (vides, remplis au fil des phases) | — |
+| 0.1 | ✅ `pyproject.toml` + `uv.lock` | Remplace `requirements.txt`. Groupes de dépendances : `de` (dbt-duckdb), `ds` (scikit-learn, streamlit), `da` (duckdb, plotly, jinja2), `dev` (pytest, ruff), `mcp` (SDK MCP officiel) | `uv sync --group de` OK sur Windows |
+| 0.2 | ✅ `workshop.py doctor` (au lieu de `setup/check_env.py`) | Vérifie Python 3.12, uv, git (Git for Windows), identité git, `claude` installé, dossier de travail, accès réseau **via uv** (détecte le besoin de `--system-certs`) | Lancé sur le poste de Théo |
+| 0.3 | ✅ `workshop.py` (CLI multi-OS, stdlib seule) | `doctor`, `tracks`, `start --track --level`, `status`, `check`, `skip --step N`, `reset`. `hint` abandonné : les indices sont dans les étapes. `start` relance `uv sync` avec `--system-certs` automatiquement si besoin | 21 tests pytest |
+| 0.4 | ✅ Framework de checks | Helpers réutilisables : fichier présent et non trivial, CLAUDE.md « réel » (≠ sortie brute de `/init`), docs présents, N commits conventionnels, commande qui réussit, hook actif, `.env` refusé… | Tests pytest |
+| 0.5 | 🟡 Format des étapes (`authoring/STEP_FORMAT.md` + exemple réel : étape B1) | Gabarit Markdown commun (objective, concept, guiding questions, prompt tip, hints `<details>`, done when, going further) + gabarit de corrigé (prompts + code + why) | Relu par Théo |
+| 0.6 | 🟡 Pipeline de données (boîte à outils commune faite : `authoring/defects.py` ; scripts par parcours en Phase 1.1) | Par parcours : `build_data.py` = téléchargement / génération des sources réelles → injection des défauts (seed fixe, reproductible) → registre des défauts généré (`facilitator/defects_registry.md`, historisé) | Deux exécutions = mêmes données |
+| 0.7 | ✅ Squelette animateur | `facilitator/` : guide, timing, FAQ (vides, remplis au fil des phases) | — |
 
 ## Phase 1 — Niveau Débutant (×3 parcours)
 
