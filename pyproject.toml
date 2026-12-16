@@ -1,0 +1,30 @@
+[project]
+name = "claude-code-workshop"
+version = "0.1.0"
+description = "Hands-on Claude Code workshop for data teams (DE / DS / DA tracks)."
+readme = "README.md"
+requires-python = ">=3.12"
+# The participant CLI (workshop.py) is stdlib-only: no runtime dependency.
+dependencies = []
+
+[dependency-groups]
+# Authors only: `uv sync --all-groups`
+dev = ["pytest>=8.3", "ruff>=0.8"]
+build = ["jinja2>=3.1", "pandas>=2.2", "requests>=2.32", "python-pptx>=1.0"]
+mcp = ["mcp>=1.2"]
+
+[tool.uv]
+package = false
+# Participants run `uv run workshop.py ...` and must not download authoring dependencies.
+default-groups = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
