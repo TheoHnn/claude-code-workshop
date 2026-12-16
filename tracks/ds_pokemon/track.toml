@@ -1,0 +1,11 @@
+short = "ds"
+title = "Battle Predictor"
+universe = "Pokémon"
+profile = "Data Scientist"
+stack = ["Python", "pandas", "scikit-learn", "Streamlit"]
+
+# Values used by step templates (authoring/steps_src). Adjust when the starter is built.
+[vars]
+key_file = "src/train.py"
+run_command = "uv run python src/train.py"
+deliverable = "an evaluated battle-outcome model served in a Streamlit app"

@@ -1,0 +1,11 @@
+short = "da"
+title = "MCU Report"
+universe = "Marvel"
+profile = "Data Analyst"
+stack = ["Python", "DuckDB", "Plotly"]
+
+# Values used by step templates (authoring/steps_src). Adjust when the starter is built.
+[vars]
+key_file = "src/build_report.py"
+run_command = "uv run python src/build_report.py"
+deliverable = "a self-contained HTML report for the S.H.I.E.L.D. board"
