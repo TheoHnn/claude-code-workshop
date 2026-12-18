@@ -25,6 +25,7 @@
 
 ## Files touched
 - `SETUP.md`, `README.md`
+- `CLAUDE.md`: adds the `authoring.build_setup_images` command to the Commands section, so authors know how to rebuild the images
 - `authoring/build_setup_images.py`, `assets/setup/*.svg`
 - `tests/test_setup_guide.py`
 
