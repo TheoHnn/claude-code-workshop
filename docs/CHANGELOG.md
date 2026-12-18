@@ -2,6 +2,7 @@
 
 Newest first. Format: `- YYYY-MM-DD — type(scope): summary — [details](changes/YYYY-MM-DD-title.md)`
 
+- 2026-12-18 — chore(repo): repair Proton Drive sync damage and move the repo to `C:\Users\griff\Documents\DEV` — [details](changes/2026-12-18-repo-move-out-of-proton-drive.md)
 - 2026-12-16 — chore: `.gitattributes` forces LF line endings (Windows participants with `autocrlf` got CRLF CSVs / lock files)
 - 2026-12-16 — feat(tracks): Phase 1 — Beginner level playable on DE / DS / DA (data, starters, steps, solutions, checks) — [details](changes/2026-12-16-phase-1-beginner-level.md)
 - 2026-12-16 — feat(cli): Phase 0 common base — workshop CLI, checks, step builder, defects toolkit, uv project — [details](changes/2026-12-16-phase-0-common-base.md)

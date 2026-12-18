@@ -16,6 +16,7 @@ Backlog of everything that could be better. Move items to a change file once don
 | 7 | Solutions and defects registry are public in the repo | A participant can read the answers | 2026-12-16 | Accepted (good faith); could move to a private facilitator repo |
 | 8 | Steps never tested with a real Claude Code session (only via `skip`) | Prompts may behave differently, timing unknown | 2026-12-16 | Open — owner test session |
 | 9 | Windows console mangles non-ASCII in participant scripts' output | Cosmetic | 2026-12-16 | Mitigated — ASCII in printed messages |
+| 10 | Repo stored in a Proton Drive folder: sync "name clash" renamed `.git` internals and 6 files | All files shown untracked, CLAUDE.md not loaded | 2026-12-18 | Fixed — repo moved to `C:\Users\griff\Documents\DEV`; FAQ candidate for participants (never clone into OneDrive / Proton / Dropbox) |
 
 ## Tech debt
 - `.claude/settings.local.json` is tracked by git although it is personal.

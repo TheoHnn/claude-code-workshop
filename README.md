@@ -14,6 +14,8 @@ Each track has 3 independent levels: **beginner** (available), intermediate and 
 
 You need **git**, **[uv](https://docs.astral.sh/uv/getting-started/installation/)** and **[Claude Code](https://docs.claude.com/en/docs/claude-code/setup)** (logged in). On Windows, git must be [Git for Windows](https://git-scm.com/downloads/win).
 
+⚠️ Clone into a normal local folder (e.g. `~/dev`), **not** into OneDrive, Dropbox, Proton Drive or iCloud: sync tools rename files inside `.git` and break the repository.
+
 ```bash
 git clone <this repo URL>
 cd claude-code-workshop
