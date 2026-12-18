@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="745" height="335" viewBox="0 0 745 335" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="14" role="img" aria-label="PowerShell (terminal 1, workshop repo) — where am I?">
+  <title>PowerShell (terminal 1, workshop repo) — where am I?</title>
+  <rect width="745" height="335" rx="10" fill="#1e1e2e"/>
+  <path d="M0 10 a10 10 0 0 1 10 -10 H735 a10 10 0 0 1 10 10 V34 H0 Z" fill="#2b2b3c"/>
+  <circle cx="20" cy="17" r="6" fill="#f38ba8"/>
+  <circle cx="40" cy="17" r="6" fill="#f9e2af"/>
+  <circle cx="60" cy="17" r="6" fill="#a6e3a1"/>
+  <text x="372" y="22" fill="#7f849c" text-anchor="middle" font-size="13">PowerShell (terminal 1, workshop repo) — where am I?</text>
+  <text x="18" y="62" xml:space="preserve"><tspan fill="#89b4fa">PS C:\Users\you\dev\claude-code-workshop&gt;</tspan><tspan fill="#ffffff" font-weight="bold"> uv run workshop.py status</tspan></text>
+  <text x="18" y="83" xml:space="preserve"><tspan fill="#cdd6f4">Track     : Data Engineer — One Piece — Marine Intelligence Pipeline</tspan></text>
+  <text x="18" y="104" xml:space="preserve"><tspan fill="#cdd6f4">Level     : beginner</tspan></text>
+  <text x="18" y="125" xml:space="preserve"><tspan fill="#cdd6f4">Workspace : C:\Users\you\claude-workshop\de_one_piece-beginner</tspan></text>
+  <text x="18" y="167" xml:space="preserve"><tspan fill="#cdd6f4">Steps:</tspan></text>
+  <text x="18" y="188" xml:space="preserve"><tspan fill="#cdd6f4">  tracks/de_one_piece/steps/beginner/01-first-contact.md  (solution available)</tspan></text>
+  <text x="18" y="209" xml:space="preserve"><tspan fill="#cdd6f4">  tracks/de_one_piece/steps/beginner/02-prompting.md  (solution available)</tspan></text>
+  <text x="18" y="230" xml:space="preserve"><tspan fill="#cdd6f4">  tracks/de_one_piece/steps/beginner/03-build-context.md  (solution available)</tspan></text>
+  <text x="18" y="251" xml:space="preserve"><tspan fill="#cdd6f4">  tracks/de_one_piece/steps/beginner/04-manage-context.md  (solution available)</tspan></text>
+  <text x="18" y="272" xml:space="preserve"><tspan fill="#cdd6f4">  tracks/de_one_piece/steps/beginner/05-plan-and-execute.md  (solution available)</tspan></text>
+  <text x="18" y="293" xml:space="preserve"><tspan fill="#cdd6f4">  tracks/de_one_piece/steps/beginner/06-verify.md  (solution available)</tspan></text>
+  <text x="18" y="314" xml:space="preserve"><tspan fill="#cdd6f4">  tracks/de_one_piece/steps/beginner/07-document-and-secure.md  (solution available)</tspan></text>
+</svg>

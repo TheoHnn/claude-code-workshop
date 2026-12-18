@@ -44,6 +44,7 @@ uv run --no-sync ruff check .              # lint
 uv run --no-sync python -m authoring.data.build_all       # rebuild raw data of every track + defects registry
 uv run --no-sync python -m authoring.build_steps          # rebuild steps + SOLUTION.md from templates
 uv run --no-sync python -m authoring.build_steps --check  # fail if step files are stale
+uv run --no-sync python -m authoring.build_setup_images   # rebuild SETUP.md terminal images (assets/setup/)
 uv run workshop.py doctor | tracks | start --track de --level beginner | status | check | skip --step N | reset
 ```
 Set `CLAUDE_WORKSHOP_HOME` to a temp folder when testing `start` locally.

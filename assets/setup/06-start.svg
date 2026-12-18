@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="251" viewBox="0 0 830 251" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="14" role="img" aria-label="PowerShell (terminal 1, workshop repo) — create your project">
+  <title>PowerShell (terminal 1, workshop repo) — create your project</title>
+  <rect width="830" height="251" rx="10" fill="#1e1e2e"/>
+  <path d="M0 10 a10 10 0 0 1 10 -10 H820 a10 10 0 0 1 10 10 V34 H0 Z" fill="#2b2b3c"/>
+  <circle cx="20" cy="17" r="6" fill="#f38ba8"/>
+  <circle cx="40" cy="17" r="6" fill="#f9e2af"/>
+  <circle cx="60" cy="17" r="6" fill="#a6e3a1"/>
+  <text x="415" y="22" fill="#7f849c" text-anchor="middle" font-size="13">PowerShell (terminal 1, workshop repo) — create your project</text>
+  <text x="18" y="62" xml:space="preserve"><tspan fill="#89b4fa">PS C:\Users\you\dev\claude-code-workshop&gt;</tspan><tspan fill="#ffffff" font-weight="bold"> uv run workshop.py start --track de --level beginner</tspan></text>
+  <text x="18" y="83" xml:space="preserve"><tspan fill="#a6e3a1" font-weight="bold">✓</tspan><tspan fill="#cdd6f4"> Workspace ready: C:\Users\you\claude-workshop\de_one_piece-beginner</tspan></text>
+  <text x="18" y="104" xml:space="preserve"><tspan fill="#89dceb" font-weight="bold">→</tspan><tspan fill="#cdd6f4"> Installing project dependencies (uv sync)...</tspan></text>
+  <text x="18" y="125" xml:space="preserve"><tspan fill="#cdd6f4">  </tspan><tspan fill="#a6e3a1" font-weight="bold">✓</tspan><tspan fill="#cdd6f4"> Dependencies installed.</tspan></text>
+  <text x="18" y="167" xml:space="preserve"><tspan fill="#cdd6f4">Next:</tspan></text>
+  <text x="18" y="188" xml:space="preserve"><tspan fill="#cdd6f4">  1. cd &quot;C:\Users\you\claude-workshop\de_one_piece-beginner&quot;</tspan></text>
+  <text x="18" y="209" xml:space="preserve"><tspan fill="#cdd6f4">  2. claude</tspan></text>
+  <text x="18" y="230" xml:space="preserve"><tspan fill="#cdd6f4">  3. Open the first step: tracks/de_one_piece/steps/beginner/01-first-contact.md</tspan></text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1202" height="335" viewBox="0 0 1202 335" font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="14" role="img" aria-label="PowerShell — doctor: something to fix">
+  <title>PowerShell — doctor: something to fix</title>
+  <rect width="1202" height="335" rx="10" fill="#1e1e2e"/>
+  <path d="M0 10 a10 10 0 0 1 10 -10 H1192 a10 10 0 0 1 10 10 V34 H0 Z" fill="#2b2b3c"/>
+  <circle cx="20" cy="17" r="6" fill="#f38ba8"/>
+  <circle cx="40" cy="17" r="6" fill="#f9e2af"/>
+  <circle cx="60" cy="17" r="6" fill="#a6e3a1"/>
+  <text x="601" y="22" fill="#7f849c" text-anchor="middle" font-size="13">PowerShell — doctor: something to fix</text>
+  <text x="18" y="62" xml:space="preserve"><tspan fill="#89b4fa">PS C:\Users\you\dev\claude-code-workshop&gt;</tspan><tspan fill="#ffffff" font-weight="bold"> uv run workshop.py doctor</tspan></text>
+  <text x="18" y="83" xml:space="preserve"><tspan fill="#a6e3a1" font-weight="bold">✓</tspan><tspan fill="#cdd6f4"> Python &gt;= 3.12: 3.12.10</tspan></text>
+  <text x="18" y="104" xml:space="preserve"><tspan fill="#a6e3a1" font-weight="bold">✓</tspan><tspan fill="#cdd6f4"> git: git version 2.49.0.windows.1</tspan></text>
+  <text x="18" y="125" xml:space="preserve"><tspan fill="#f38ba8" font-weight="bold">✗</tspan><tspan fill="#cdd6f4"> git identity: user.name / user.email not set</tspan></text>
+  <text x="18" y="146" xml:space="preserve"><tspan fill="#cdd6f4">    </tspan><tspan fill="#89dceb" font-weight="bold">→</tspan><tspan fill="#cdd6f4"> git config --global user.name &quot;Your Name&quot; &amp;&amp; git config --global user.email &quot;you@example.com&quot;</tspan></text>
+  <text x="18" y="167" xml:space="preserve"><tspan fill="#a6e3a1" font-weight="bold">✓</tspan><tspan fill="#cdd6f4"> uv: uv 0.13.15 (4beab0863 2026-12-12 x86_64-pc-windows-msvc)</tspan></text>
+  <text x="18" y="188" xml:space="preserve"><tspan fill="#f38ba8" font-weight="bold">✗</tspan><tspan fill="#cdd6f4"> Claude Code: not found</tspan></text>
+  <text x="18" y="209" xml:space="preserve"><tspan fill="#cdd6f4">    </tspan><tspan fill="#89dceb" font-weight="bold">→</tspan><tspan fill="#cdd6f4"> Install Claude Code: https://docs.claude.com/en/docs/claude-code/setup then run `claude` once to log in.</tspan></text>
+  <text x="18" y="230" xml:space="preserve"><tspan fill="#a6e3a1" font-weight="bold">✓</tspan><tspan fill="#cdd6f4"> workspace folder writable: C:\Users\you\claude-workshop</tspan></text>
+  <text x="18" y="251" xml:space="preserve"><tspan fill="#f9e2af" font-weight="bold">!</tspan><tspan fill="#cdd6f4"> network (uv → PyPI): works only with system certificates (corporate proxy)</tspan></text>
+  <text x="18" y="272" xml:space="preserve"><tspan fill="#cdd6f4">    </tspan><tspan fill="#89dceb" font-weight="bold">→</tspan><tspan fill="#cdd6f4"> Nothing to do for `workshop.py start` (it retries automatically). For manual commands, add --system-certs: `uv sync --system-certs`.</tspan></text>
+  <text x="18" y="314" xml:space="preserve"><tspan fill="#cdd6f4">2 blocking issue(s).</tspan></text>
+</svg>

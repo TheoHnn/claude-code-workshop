@@ -12,6 +12,8 @@ Each track has 3 independent levels: **beginner** (available), intermediate and 
 
 ## 1. Install (once)
 
+> 👉 **First time? Follow the illustrated [step-by-step setup guide](SETUP.md)** (Windows & macOS). The summary below is for people who are comfortable with a terminal.
+
 You need **git**, **[uv](https://docs.astral.sh/uv/getting-started/installation/)** and **[Claude Code](https://docs.claude.com/en/docs/claude-code/setup)** (logged in). On Windows, git must be [Git for Windows](https://git-scm.com/downloads/win).
 
 ⚠️ Clone into a normal local folder (e.g. `~/dev`), **not** into OneDrive, Dropbox, Proton Drive or iCloud: sync tools rename files inside `.git` and break the repository.
