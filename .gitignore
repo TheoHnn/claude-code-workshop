@@ -216,3 +216,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Claude Code hook state (local, per session)
+.claude/state/
+
+# Workshop CLI local state
+.workshop_state.json
+
+# Authoring download cache
+authoring/.cache/

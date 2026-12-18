@@ -1,0 +1,7 @@
+marine:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: marine.duckdb
+      threads: 1

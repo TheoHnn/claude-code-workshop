@@ -1,121 +1,70 @@
-# 🏴‍☠️ One Piece Data Grand Line — Atelier Claude Code
+# Claude Code Workshop for Data Teams
 
-> *"Les rêves ne s'arrêtent jamais !"*
+Learn Claude Code hands-on, on a data project that looks like yours.
 
----
+| Track | Theme | You build | Stack |
+|---|---|---|---|
+| `de` — Data Engineer | One Piece — *Marine Intelligence Pipeline* | A tested dbt pipeline | Python, dbt, DuckDB |
+| `ds` — Data Scientist | Pokémon — *Battle Predictor* | An evaluated model | Python, pandas, scikit-learn |
+| `da` — Data Analyst | Marvel — *MCU Report* | An HTML report for executives | Python, DuckDB SQL, Plotly |
 
-## 🌊 Contexte : World Government Data Bureau
+Each track has 3 independent levels: **beginner** (available), intermediate and advanced (coming soon).
 
-Tu viens d'être recruté(e) par le **World Government Data Bureau**, une équipe data
-chargée d'analyser les menaces pirates sur toutes les mers.
+## 1. Install (once)
 
-Ton pipeline alimente le **dashboard Marine Central** consulté chaque jour par
-l'état-major pour décider des priorités d'intervention.
+You need **git**, **[uv](https://docs.astral.sh/uv/getting-started/installation/)** and **[Claude Code](https://docs.claude.com/en/docs/claude-code/setup)** (logged in). On Windows, git must be [Git for Windows](https://git-scm.com/downloads/win).
 
-Le problème ? Le pipeline est **en panne**. Les données sont là, les modèles SQL sont
-à moitié écrits, et le code Python est truffé de bugs. Le quartier général attend les
-résultats **d'ici la fin de la session**.
-
-Heureusement, tu as un atout secret : **Claude Code**. 🤖
-
-> 💡 **Pas fan de One Piece ?** Pas de souci — le contexte est juste un habillage fun.
-> Les missions sont 100% data engineering : Python, dbt, SQL, DuckDB.
-
----
-
-## 📁 Données disponibles
-
-| Fichier | Contenu |
-|---------|---------|
-| `data/raw/characters.csv` | 60 personnages avec bounty (prime), fruit du démon, haki |
-| `data/raw/crews.csv` | 15 équipages avec niveau de menace et région maritime |
-| `data/raw/devil_fruits.csv` | 25 pouvoirs spéciaux répertoriés |
-| `data/raw/bounty_history.csv` | 80 évolutions de prime avec motif |
-
----
-
-## 🗺️ Déroulé de l'atelier (1h30)
-
-| # | Étape | Thème Claude Code | Durée |
-|---|-------|-------------------|-------|
-| 1 | [⚓ Embarquement](steps/step1_init/) | `/init`, `/model`, `@fichier` | 10 min |
-| 2 | [🔍 Exploration](steps/step2_exploration/) | `/thinking`, `/plan` | 15 min |
-| 3 | [🐛 Debug](steps/step3_debug/) | Correction itérative + `/compact` | 20 min |
-| 4 | [🔨 Modèles dbt](steps/step4_dbt/) | SQL + tests de qualité | 20 min |
-| 5 | [⚡ Skills](steps/step5_skill/) | Commandes personnalisées | 15 min |
-| 6 | [🚀 Avancé *(bonus)*](steps/step6_advanced/) | Hooks, MCP, Agents | 10 min |
-
----
-
-## ⚡ Démarrage rapide
-
-### 1. Ouvrir le Codespace
-
-Clique sur **Code → Codespaces → Create codespace on main** depuis GitHub.
-
-L'environnement s'installe automatiquement (Python 3.11, dbt, DuckDB, Claude Code).
-
-### 2. Vérifier la clé API
+⚠️ Clone into a normal local folder (e.g. `~/dev`), **not** into OneDrive, Dropbox, Proton Drive or iCloud: sync tools rename files inside `.git` and break the repository.
 
 ```bash
-echo $ANTHROPIC_API_KEY   # doit afficher sk-ant-...
+git clone <this repo URL>
+cd claude-code-workshop
+uv run workshop.py doctor        # checks everything; follow the hints if something is red
 ```
 
-Si vide : va dans les **Codespace Secrets** et ajoute `ANTHROPIC_API_KEY`.
-
-### 3. Lancer Claude Code
+## 2. Start your track
 
 ```bash
+uv run workshop.py tracks                                  # list tracks and levels
+uv run workshop.py start --track de --level beginner       # or ds / da
+```
+
+This creates your project in `~/claude-workshop/<track>-<level>/` (outside this repo), with its own git repository and dependencies. Then:
+
+```bash
+cd ~/claude-workshop/de_one_piece-beginner                 # path printed by `start`
 claude
 ```
 
-### 4. Première commande
+## 3. Follow the steps
 
-Une fois dans Claude Code, tape :
-
-```
-/init
-```
-
-Claude va analyser le projet et tu seras prêt(e) pour l'étape 1 ! 🎉
-
----
-
-## 🛠️ Stack technique
-
-- **Python 3.11** + pandas — pipeline de métriques
-- **dbt-core** + **dbt-duckdb** — transformations SQL
-- **DuckDB** — base de données analytique locale (pas de serveur)
-- **Claude Code** — ton copilote IA
-- **GitHub Codespace** — environnement cloud prêt à l'emploi
-
----
-
-## 📂 Structure du repo
+Open the steps **in this repo** (your IDE or GitHub), one at a time:
 
 ```
-claude-code-workshop/
-├── .devcontainer/          # ⚙️  Config Codespace (auto-install)
-├── data/
-│   └── raw/                # 📊 Données sources (ne pas modifier !)
-├── dbt_project/            # 🔨 Modèles SQL (staging + marts)
-├── src/                    # 🐍 Code Python (pipeline + utils)
-├── steps/                  # 📋 Instructions par étape de l'atelier
-├── .claude/
-│   └── commands/           # ⚡ Skills Claude Code personnalisés
-├── CLAUDE.md               # 🤖 Contexte projet pour Claude
-└── requirements.txt        # 📦 Dépendances Python
+tracks/<track>/steps/beginner/01-first-contact.md
+tracks/<track>/steps/beginner/02-prompting.md
+...
 ```
 
+Each step gives an **objective**, not a recipe. Your answers will differ from your neighbour's — that's the point. When stuck: open the hints, then the solution.
+
+## 4. Useful commands (run them from this repo)
+
+| Command | What it does |
+|---|---|
+| `uv run workshop.py status` | Your track, level, workspace and steps |
+| `uv run workshop.py skip --step 3` | Catch up: apply the solution of steps 1–3 (commit your work first) |
+| `uv run workshop.py check` | Check the level's Definition of Done |
+| `uv run workshop.py reset` | Start the level over (your workspace is deleted) |
+
+Behind a corporate proxy? `start` handles it automatically; for manual `uv` commands add `--system-certs`.
+
+## Data & licences
+- Pokémon stats and types: [PokéAPI](https://github.com/PokeAPI/pokeapi) (BSD-3-Clause); battles are simulated.
+- Marvel characters: [FiveThirtyEight](https://github.com/fivethirtyeight/data/tree/master/comic-characters) (CC BY 4.0); MCU box office: approximate public figures.
+- One Piece data: entirely synthetic.
+
+The datasets are for training purposes only.
+
 ---
-
-## 📏 Règles du jeu
-
-1. 🚫 Ne jamais modifier `data/raw/` — données source sacrées
-2. 📋 `/plan` avant toute modification importante
-3. 💾 `git commit` après chaque étape réussie
-4. 🤔 En cas de blocage : `/thinking` est ton ami
-
----
-
-*Atelier eXaltemps 2026 — eXalt Value | Propulsé par Claude Code & Anthropic* 🤖
+Authors: see [CLAUDE.md](CLAUDE.md), [framing/](framing/) and [docs/](docs/).

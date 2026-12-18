@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: bronze_crews
+    description: Raw pirate crews (all columns as text).
+  - name: bronze_characters
+    description: Raw pirates (all columns as text).
+  - name: bronze_bounty_history
+    description: Raw bounty updates (all columns as text).

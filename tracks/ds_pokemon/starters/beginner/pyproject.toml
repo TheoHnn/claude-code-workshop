@@ -1,0 +1,13 @@
+[project]
+name = "battle-predictor"
+version = "0.1.0"
+description = "Predict the winner of a Pokémon battle."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.9",
+]
+
+[tool.uv]
+package = false

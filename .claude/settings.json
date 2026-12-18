@@ -1,17 +1,28 @@
 {
-  "customCommands": ["data-quality", "bounty-report", "monitor-bounties", "sql-review"],
   "permissions": {
-    "allow": ["read", "write"],
-    "paths": ["."]
+    "allow": [
+      "Read",
+      "Write"
+    ]
   },
   "hooks": {
-    "PreToolUse": [
+    "PostToolUse": [
       {
-        "matcher": "Write|Edit",
+        "matcher": "Write|Edit|NotebookEdit",
         "hooks": [
           {
             "type": "command",
-            "command": "python .claude/hooks/pre-tool-use.py"
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/docs_guard.py\" record"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/docs_guard.py\" check"
           }
         ]
       }

@@ -1,0 +1,11 @@
+short = "de"
+title = "Marine Intelligence Pipeline"
+universe = "One Piece"
+profile = "Data Engineer"
+stack = ["Python", "dbt", "DuckDB"]
+
+# Values used by step templates (authoring/steps_src). Adjust when the starter is built.
+[vars]
+key_file = "dbt_project/dbt_project.yml"
+run_command = "cd dbt_project && uv run dbt build"
+deliverable = "a tested dbt pipeline feeding the Marine dashboard"

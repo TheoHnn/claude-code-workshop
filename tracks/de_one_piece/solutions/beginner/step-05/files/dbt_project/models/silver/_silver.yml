@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: silver_crews
+    description: Pirate crews, typed.
+    columns:
+      - name: crew_id
+        tests: [unique, not_null]
+
+  - name: silver_characters
+    description: Pirates, typed.
+    columns:
+      - name: character_id
+        tests: [not_null]
+
+  - name: silver_bounty_history
+    description: Bounty updates, typed.
+    columns:
+      - name: history_id
+        tests: [unique, not_null]
